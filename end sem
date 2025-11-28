@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Attendance Tracker</title>
+  <style>
+    table {
+      width: 60%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid black;
+      padding: 10px;
+      text-align: center;
+    }
+    button {
+      padding: 5px 10px;
+      margin: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Student Attendance Tracker</h2>
+
+  <table id="attendanceTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button onclick="resetAttendance()" style="margin-top: 20px;">RESET</button>
+
+  <script>
+    // Initial Students List
+    let students = [
+      { id: 1, name: "Ravi", status: "Not Marked" },
+      { id: 2, name: "Priya", status: "Not Marked" },
+      { id: 3, name: "Arjun", status: "Not Marked" }
+    ];
+
+    // Render Table
+    function render() {
+      const tbody = document.querySelector("#attendanceTable tbody");
+      tbody.innerHTML = "";
+
+      students.forEach(student => {
+        const row = `
+          <tr>
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td>${student.status}</td>
+            <td>
+              <button onclick="markPresent(${student.id})">Present</button>
+              <button onclick="markAbs
